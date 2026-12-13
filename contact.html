@@ -5,6 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contatti – Gianni Bianchi</title>
     <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .bio { box-sizing: border-box; width: calc(100% - 32px); max-width: 440px; margin: 32px auto; padding: 32px 22px;
+               text-align: center; border-radius: 28px; color: #fff;
+               background: linear-gradient(165deg, #1d3557, #2a6f97 60%, #468faf); }
+        .bio * { box-sizing: border-box; }
+        .avatar { position: relative; width: 128px; height: 128px; margin: 0 auto 16px; border-radius: 50%;
+                  border: 4px solid #fff; background: #14233b; font: 700 40px/120px system-ui, sans-serif; overflow: hidden; }
+        .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .bio h1 { margin: 0; color: #fff; font-size: 1.8rem; }
+        .bio p { margin: 6px 0 24px; color: #fff; }
+        .bio a.tasto { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; padding: 16px 20px;
+                       border-radius: 999px; background: #fff; color: #14233b; font-weight: 600; text-decoration: none;
+                       transition: transform .15s; }
+        .bio a.tasto span { flex: 1; padding-right: 24px; }
+        .bio a.tasto i { width: 24px; font-size: 1.3rem; }
+        .bio a.tasto:hover { transform: scale(1.03); }
+        .bio a.tasto:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+        .bio a.salva { background: #ffd166; }
+        @media (prefers-reduced-motion: reduce) { .bio a.tasto { transition: none; } }
+    </style>
 </head>
 
 <body>
@@ -18,33 +39,32 @@
         </ul>
     </nav>
 
-    <div class="container">
-        <h1>Contatti</h1>
-        <p>
-            Puoi trovarmi su:<br> 
-            <br>
-            GitHub -
-            <a href="https://github.com/giannbianchi" target="_blank">
-                github.com/giannbianchi
-            </a>
-        </p>
-        <p>
-            LinkedIn -
-            <a href="https://www.linkedin.com/in/gbianchi" target="_blank">
-             Gianni Bianchi
-            </a>
-        </p>
-        <p>
-            Rubrica -
-            <a id="vcard" href="gianni-bianchi.vcf" download="gianni-bianchi.vcf">
-                Salva il mio contatto
-            </a>
-        </p>
-    </div>
+    <main class="bio">
+        <div class="avatar">GB<img src="foto.jpg" alt="Foto di Gianni Bianchi" onerror="this.remove()"></div>
+        <h1>Gianni Bianchi</h1>
+        <p>“Se qualcuno è in grado di farlo, perché non dovrei essere in grado di farlo anche io?”</p>
+
+        <a id="vcard" class="tasto salva" href="gianni-bianchi.vcf" download="gianni-bianchi.vcf">
+            <i class="fa-solid fa-address-card" aria-hidden="true"></i><span>Salva il mio contatto</span>
+        </a>
+        <a class="tasto" href="https://github.com/giannbianchi" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+        </a>
+        <a class="tasto" href="https://www.linkedin.com/in/gbianchi" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
+        </a>
+    </main>
 
     <footer>
         © 2026 – Personal website Gianni Bianchi
     </footer>
+
+    <script>
+        // contact.html?vcard avvia subito il download
+        if (new URLSearchParams(location.search).has("vcard")) {
+            document.getElementById("vcard").click();
+        }
+    </script>
 
 </body>
 </html>
